@@ -24,6 +24,30 @@
           "value": "它确定薄边情形的迹范数主项如何依赖长边。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal lengths and the upper endpoint of the thin range are admitted. The convention for a zero length belongs to the operator model. The relative estimate assumes a positive short length.",
+        "correspondence": {
+          "conclusion": "The represented corner is trace class. Its full trace norm divided by the stated leading term differs from one by at most the explicit bound in the written theorem.",
+          "correspondence": "The two orientations of the rectangular kernel are both quantified. Scaled lengths determine the error, and multiplying finite lengths by the shift restores the physical intervals.",
+          "definitions": "The complex Lebesgue integral operator is extended by zero to the full line. Finite orthonormal families express its full trace norm by a variational supremum.",
+          "hypotheses": "The positive real shift rescales the finite shorter length to at most one half. A finite longer length is at least the shorter length, and the longer interval may be a half line.",
+          "reviewer": "site-review--zAHt9Z8lBU_2Rf_EHop0DKQaWW1UrT9w3lOlU564YE",
+          "scope": "This covers the leading term and uniform error explicitly requested in the original issue. The first correction, the logarithmic law and endpoint normalization are independently posed in that issue.",
+          "source_statement": "The first request in the second checklist item asks for the thin side leading term with an explicit uniform relative error. The later theorem gives the precise constant and range."
+        },
+        "dependencies": "The frozen Lean source imports Mathlib and defines its operator pairing and trace norm in the target. The written proof uses dilation, transpose and a trace norm convergent expansion in rank one terms.",
+        "domains": "The base Hilbert space consists of complex square integrable functions on the real line with Lebesgue measure. Intervals are open. The two length alternatives are finite and infinite.",
+        "evidence": {
+          "audit_sha256": "a7d213542c63fe4ecf10d7a96a371a0cc1b2418dc4e3ca31e21385e372f3dddd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2777115ba454be38076852642672b2e83422beb85cd4efea433db35e9aa5e32"
+        },
+        "nonvacuity": "A shift of one and a shorter length of one half admit both an equal longer length and a half line. Both denominators of the relative estimate are strictly positive.",
+        "preparer": "site-publication-1520397170c76a9e8853a30e05a3646a556b3f5f",
+        "reviewer": "site-review--zAHt9Z8lBU_2Rf_EHop0DKQaWW1UrT9w3lOlU564YE",
+        "source_sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c",
+        "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "1520397170c76a9e8853a30e05a3646a556b3f5f",
         "sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
     }
   }
