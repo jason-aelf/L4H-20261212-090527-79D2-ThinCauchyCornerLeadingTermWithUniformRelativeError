@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use complex Lebesgue $L^2$ spaces on the open intervals, with $L^2(0,0)=\\{0\\}$. Let $C_{a,L,R}\\colon L^2(0,R)\\to L^2(0,L)$ be the integral operator with kernel $[a-i(u+v)]^{-1}$. Write $\\|\\cdot\\|_1$ for the full trace norm. The kernel may be extended by zero to the full real line.",
+      "id": "rectangle-kernel",
+      "lean_fragment": "abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a>0$ and $L,R\\in[0,\\infty]$ with $m=\\min(L,R)<\\infty$ and $M=\\max(L,R)$.",
+      "id": "scaled-lengths",
+      "lean_fragment": "∀ (a r : ℝ) (long : Option ℝ) (shortOutput : Bool),\n    0 < a → 0 < r → r ≤ 1 / 2 → cauchyLengthAtLeast r long →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\|\\cdot\\|_1$ for the full trace norm.",
+      "id": "trace-class-and-norm",
+      "lean_fragment": "def cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the corner is trace class and that the leading term is $E_0=\\sqrt{r\\arctan s}$ with the uniform bound\n$$\\left|\\frac{\\|C_{a,L,R}\\|_1}{E_0}-1\\right|\\le\\frac{r}{\\sqrt{3}(1-r)}.$$\nThe bound is to hold for all $s\\ge r$, including $s=\\infty$.",
+      "id": "uniform-relative-error",
+      "lean_fragment": "|cauchyFullTraceNorm T / Real.sqrt (r * cauchyLongAngle long) - 1| ≤\n          r / (Real.sqrt 3 * (1 - r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound is to hold for all $s\\ge r$, including $s=\\infty$.",
+      "id": "half-line",
+      "lean_fragment": "def cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\nnoncomputable def cauchyLongAngle : Option ℝ → ℝ\n  | some b => Real.arctan b\n  | none => Real.pi / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1520397170c76a9e8853a30e05a3646a556b3f5f",
+  "reading": {
+    "en": {
+      "contribution": "The leading term is the square root of the product of the scaled shorter length and the arctangent of the scaled longer length. The relative error is at most the scaled shorter length divided by the product of two factors, the square root of three and one minus the scaled shorter length. This bound is uniform in the longer length and includes the half line.",
+      "credit": "The Trureturing Books issue was posed by loning in 2026. In a subsequent comment in the same thread, loning provided the theorem and the thin side expansion used here.",
+      "motivation": "A true cell edge can leave intervals with very different lengths. The question asks how the full trace norm depends on the longer interval when the shorter one is thin.",
+      "statement": "Prove that the corner is trace class and that the leading term is $E_0=\\sqrt{r\\arctan s}$ with the uniform bound\n$$\\left|\\frac{\\|C_{a,L,R}\\|_1}{E_0}-1\\right|\\le\\frac{r}{\\sqrt{3}(1-r)}.$$\nThe bound is to hold for all $s\\ge r$, including $s=\\infty$.",
+      "title": "Thin-side Cauchy corner law with uniform relative error"
+    },
+    "zh": {
+      "contribution": "主项为两个因子的乘积的平方根，两个因子分别是无量纲短边长度和无量纲长边长度的反正切值。相对误差上界的分子是无量纲短边长度，分母是三的平方根乘以一减去无量纲短边长度所得的差。该界对长边一致，涵盖半直线情形。",
+      "credit": "loning 于二零二六年在 Trureturing Books 提出原问，并在同一议题的后续评论中给出定理及此处所引的薄边展开。",
+      "motivation": "在真实格边切开后，两侧区间的长度可能相差很大。原题问短边很薄时，完整迹范数如何随长边变化。",
+      "statement": "证明该角算子属于迹类，且以 $E_0=\\sqrt{r\\arctan s}$ 为主项时有一致界\n$$\\left|\\frac{\\|C_{a,L,R}\\|_1}{E_0}-1\\right|\\le\\frac{r}{\\sqrt{3}(1-r)}.$$\n该界须对所有 $s\\ge r$ 成立，包括 $s=\\infty$。",
+      "title": "带一致相对误差界的薄边柯西角算子主项"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090527-79D2-ThinCauchyCornerLeadingTermWithUniformRelativeError",
+  "review_scope": {
+    "boundary_cases": "Equal lengths and the upper endpoint of the thin range are admitted. The convention for a zero length belongs to the operator model. The relative estimate assumes a positive short length.",
+    "correspondence": {
+      "conclusion": "The represented corner is trace class. Its full trace norm divided by the stated leading term differs from one by at most the explicit bound in the written theorem.",
+      "correspondence": "The two orientations of the rectangular kernel are both quantified. Scaled lengths determine the error, and multiplying finite lengths by the shift restores the physical intervals.",
+      "definitions": "The complex Lebesgue integral operator is extended by zero to the full line. Finite orthonormal families express its full trace norm by a variational supremum.",
+      "hypotheses": "The positive real shift rescales the finite shorter length to at most one half. A finite longer length is at least the shorter length, and the longer interval may be a half line.",
+      "reviewer": "site-review--zAHt9Z8lBU_2Rf_EHop0DKQaWW1UrT9w3lOlU564YE",
+      "scope": "This covers the leading term and uniform error explicitly requested in the original issue. The first correction, the logarithmic law and endpoint normalization are independently posed in that issue.",
+      "source_statement": "The first request in the second checklist item asks for the thin side leading term with an explicit uniform relative error. The later theorem gives the precise constant and range."
+    },
+    "dependencies": "The frozen Lean source imports Mathlib and defines its operator pairing and trace norm in the target. The written proof uses dilation, transpose and a trace norm convergent expansion in rank one terms.",
+    "domains": "The base Hilbert space consists of complex square integrable functions on the real line with Lebesgue measure. Intervals are open. The two length alternatives are finite and infinite.",
+    "nonvacuity": "A shift of one and a shorter length of one half admit both an equal longer length and a half line. Both denominators of the relative estimate are strictly positive.",
+    "preparer": "site-publication-1520397170c76a9e8853a30e05a3646a556b3f5f",
+    "reviewer": "site-review--zAHt9Z8lBU_2Rf_EHop0DKQaWW1UrT9w3lOlU564YE",
+    "source_sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c",
+    "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "Second checklist item, the thin-side leading term and its uniform explicit relative error. 核对清单第二项，薄边主项及其显式一致相对误差。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the opening of Thin-side expansion through the geometric-series estimate for the relative error. loning 在同一议题的后续评论中给出了书面证明。定理及薄边展开一节开头至相对误差的几何级数估计。",
+    "revision": "1520397170c76a9e8853a30e05a3646a556b3f5f",
+    "sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c"
+  },
+  "source_digest": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c",
+  "sources": {
+    "README.md": {
+      "sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nabbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\nnoncomputable def cauchyLongAngle : Option ℝ → ℝ\n  | some b => Real.arctan b\n  | none => Real.pi / 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a r : ℝ) (long : Option ℝ) (shortOutput : Bool),\n    0 < a → 0 < r → r ≤ 1 / 2 → cauchyLengthAtLeast r long →\n    ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyCornerKernel a (a * r) (long.map (fun s => a * s)) shortOutput) T ∧\n        cauchyIsTraceClass T ∧\n        |cauchyFullTraceNorm T / Real.sqrt (r * cauchyLongAngle long) - 1| ≤\n          r / (Real.sqrt 3 * (1 - r))\n",
+    "state": "preparing",
+    "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
+  },
+  "target_id": "proposition"
+}
