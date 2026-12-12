@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090527-79D2-ThinCauchyCornerLeadingTermWithUniformRelativeError",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the corner is trace class and that the leading term is $E_0=\\sqrt{r\\arctan s}$ with the uniform bound\n$$\\left|\\frac{\\|C_{a,L,R}\\|_1}{E_0}-1\\right|\\le\\frac{r}{\\sqrt{3}(1-r)}.$$\nThe bound is to hold for all $s\\ge r$, including $s=\\infty$.",
+          "title": "Thin-side Cauchy corner law with uniform relative error",
+          "value": "It specifies how the leading thin-side norm retains dependence on the longer side."
+        },
+        "zh": {
+          "statement": "证明该角算子属于迹类，且以 $E_0=\\sqrt{r\\arctan s}$ 为主项时有一致界\n$$\\left|\\frac{\\|C_{a,L,R}\\|_1}{E_0}-1\\right|\\le\\frac{r}{\\sqrt{3}(1-r)}.$$\n该界须对所有 $s\\ge r$ 成立，包括 $s=\\infty$。",
+          "title": "带一致相对误差界的薄边柯西角算子主项",
+          "value": "它确定薄边情形的迹范数主项如何依赖长边。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "Second checklist item, the thin-side leading term and its uniform explicit relative error. 核对清单第二项，薄边主项及其显式一致相对误差。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the opening of Thin-side expansion through the geometric-series estimate for the relative error. loning 在同一议题的后续评论中给出了书面证明。定理及薄边展开一节开头至相对误差的几何级数估计。",
+        "revision": "1520397170c76a9e8853a30e05a3646a556b3f5f",
+        "sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c"
+      },
+      "state": "preparing",
+      "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
+    }
+  }
 }
