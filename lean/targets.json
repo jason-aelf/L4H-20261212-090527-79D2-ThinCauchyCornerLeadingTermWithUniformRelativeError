@@ -31,11 +31,11 @@
         "locator": "Second checklist item, the thin-side leading term and its uniform explicit relative error. 核对清单第二项，薄边主项及其显式一致相对误差。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem and the opening of Thin-side expansion through the geometric-series estimate for the relative error. loning 在同一议题的后续评论中给出了书面证明。定理及薄边展开一节开头至相对误差的几何级数估计。",
-        "revision": "1520397170c76a9e8853a30e05a3646a556b3f5f",
-        "sha256": "1d729d2213cb139b9cb50e78ba7b796ad9bbba3d6915004149a8db29e8de001c"
+        "revision": "d5f7f3ff8a934dccdaff4ca942e75152ea515a70",
+        "sha256": "812d74b3dfac41c55e22ba6b1d503032b3d88f5ae3cf960175a9f94749f5dbaf"
       },
       "state": "preparing",
-      "target_digest": "7b68ca5088139729ad9ec239c109677960adff21f344ed01575a8f2bba302137"
+      "target_digest": "8fdffb7cf7b3a1ca3845f57082805535f0526a1cfa1357614d2c77cb825e466f"
     }
   }
 }
