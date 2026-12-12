@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Restriction on input and extension by zero on output preserve nonzero singular values. Open endpoints have Lebesgue measure zero.",
+      "clause": "rectangle-kernel",
+      "conclusion": "The bounded operator representing the zero extended kernel is uniquely determined by the equality of its pairings against all test vectors.",
+      "definitions": "The pairing conjugates the output test function, uses the Lebesgue integral in each variable and agrees with the complex inner product linear in its second argument.",
+      "dependencies": "The rectangle indicators and the reciprocal with the negative imaginary unit appear in the definition of the frozen kernel.",
+      "hypotheses": "The positive shift keeps the denominator nonzero and the open intervals determine precisely where the kernel is supported.",
+      "nonvacuity": "For positive admissible short length the rectangle is nonempty, and the written proof establishes square integrability even with a long half line.",
+      "quantifiers": "The representation tests every complex square integrable input and every complex square integrable output vector on the full real line.",
+      "scope_and_credit": "The original issue specifies the Cauchy kernel and the input and output intervals. The written proof explains the full line representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include equal lengths and the upper thin endpoint. The optional length also admits a half line.",
+      "clause": "scaled-lengths",
+      "conclusion": "The represented kernel uses the recovered physical lengths and the error estimate uses the dimensionless lengths.",
+      "definitions": "Multiplication by the positive shift recovers each finite physical side length from its scaled length and preserves their order.",
+      "dependencies": "The positivity and finiteness of the shift and short length allow rescaling in both directions.",
+      "hypotheses": "The scaled short length is strictly positive and at most one half. A finite scaled long length is at least the scaled short length.",
+      "nonvacuity": "A shift of one and equal scaled lengths of one half satisfy all assumptions and give a positive leading term.",
+      "quantifiers": "For every shift and scaled short length, the target covers both choices of orientation and all permitted finite or infinite long lengths.",
+      "scope_and_credit": "The minimum and maximum and the leading term come from the original issue. The numeric thin range is supplied by the written theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension zero choice gives the value zero. The definitions apply to the zero extension of a corner with an infinite side as well.",
+      "clause": "trace-class-and-norm",
+      "conclusion": "The target requires boundedness above of the variational set before the same witness enters the norm estimate.",
+      "definitions": "The bounded supremum of sums of absolute Hilbert space matrix coefficients over such pairs equals the sum of singular values.",
+      "dependencies": "The full trace norm of the zero extension keeps the nonzero singular values of the original operator between the two interval spaces.",
+      "hypotheses": "The witness must be continuous and complex linear and must represent the stated corner kernel under the universal pairing identity.",
+      "nonvacuity": "The zero sum and the asserted upper bound give a well defined finite real supremum.",
+      "quantifiers": "The variational set ranges over every finite dimension and two independently chosen orthonormal families of that dimension.",
+      "scope_and_credit": "The later written result explicitly proves trace class and defines the norm as the full singular value sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint of the thin range, equal lengths and either orientation of a longer half line are all admitted.",
+      "clause": "uniform-relative-error",
+      "conclusion": "The absolute deviation of the ratio from one is bounded by the short scaled length divided by the product of the square root of three and one minus the short scaled length.",
+      "definitions": "The normalizing factor is the square root of the product of the scaled short length and the long angle.",
+      "dependencies": "The thin side expansion in the written proof identifies the leading rank one trace norm and bounds the remaining terms by a geometric sum.",
+      "hypotheses": "The thin range and length order ensure the ratio is defined, and one minus the short scaled length is at least one half.",
+      "nonvacuity": "The normalizing factor is positive because the short length and the long angle are positive in both length alternatives.",
+      "quantifiers": "The same explicit bound holds for every admissible long length, shift, scaled short length and orientation.",
+      "scope_and_credit": "The original first request in the second checklist item asks for this form of estimate. The later theorem fixes the explicit bound and its range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The longer side may be the input or the output. When the lengths are equal, both orientations describe the same rectangle.",
+      "clause": "half-line-and-orientation",
+      "conclusion": "The relative bound and the trace class assertion concern the same actual half line corner in the infinite case.",
+      "definitions": "The infinite alternative chooses the positive open half line and the arctangent value of pi divided by two.",
+      "dependencies": "The written proof includes both orientations through transpose and establishes square integrability for the half line in the rank one expansion.",
+      "hypotheses": "The finite alternative satisfies the length comparison. The positive finite short length is present in either alternative.",
+      "nonvacuity": "A shift of one with a scaled short length of one half yields an admissible example with the long interval equal to the half line.",
+      "quantifiers": "The universal optional length includes every admissible finite length and an infinite case for each of the two orientations.",
+      "scope_and_credit": "The uniform thin estimate includes the half line directly. The separately requested half line truncation limit is a convergence statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4696eb985532ef11738b488ac37c4184b2412f0fb99187bfe70f7ae0b48d4f2d",
+  "repository": "lean4human/L4H-20261212-090527-79D2-ThinCauchyCornerLeadingTermWithUniformRelativeError",
+  "reviewer_operation": "site-review-ExTsZAygSzdTn9BUz5A9PysB0dRl7iQDm1HxoGbFNxo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original issue by loning specifies the kernel and the shorter and longer lengths, then explicitly asks for the thin side leading term with an explicit uniform relative error. The later written proof by the same author gives trace class, specifies the thin range and constant, and covers every longer length including a half line in either orientation. The frozen README states those requirements and the Lean proposition represents the corner with the same lengths, norm and bound. The separate clause asking for the first relative correction has its own permanent problem number.",
+  "source_digest": "812d74b3dfac41c55e22ba6b1d503032b3d88f5ae3cf960175a9f94749f5dbaf",
+  "target_id": "proposition"
+}
