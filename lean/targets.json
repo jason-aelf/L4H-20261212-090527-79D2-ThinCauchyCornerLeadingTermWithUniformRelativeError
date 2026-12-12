@@ -24,6 +24,30 @@
           "value": "它确定薄边情形的迹范数主项如何依赖长边。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal finite lengths and a scaled short length of one half are allowed. A long half line is covered in both orientations. A zero short length occurs only in the underlying model.",
+        "correspondence": {
+          "conclusion": "For every permitted choice there is a bounded complex linear operator representing the kernel. It is trace class, and the absolute deviation of its normalized full trace norm from one satisfies the explicit uniform bound.",
+          "correspondence": "Scaling the finite lengths by the positive shift recovers the original intervals. The optional long length realizes a positive half line when absent, and the Boolean selects which interval is on the output.",
+          "definitions": "The corner maps from the right interval to the left interval with the Cauchy reciprocal kernel. Its full trace norm is the variational supremum over finite pairs of orthonormal families for the operator extended by zero.",
+          "hypotheses": "The shift is strictly positive and the finite short length divided by that shift is positive and at most one half. The long length is at least the short length and may be infinite.",
+          "reviewer": "site-review-ExTsZAygSzdTn9BUz5A9PysB0dRl7iQDm1HxoGbFNxo",
+          "scope": "This target covers the leading term and its uniform relative error. Separate requests in the issue address the first relative correction, the logarithmic bound, convergence of half line truncations, and endpoint normalization.",
+          "source_statement": "The first request of the second checklist item asks for the leading thin side term with an explicit uniform relative error. The later theorem specifies the constant and range."
+        },
+        "dependencies": "The target imports Mathlib and expresses the kernel and full trace norm through integral pairings and finite orthonormal families. The written proof uses dilation, transpose, and an absolutely summable expansion of rank one terms.",
+        "domains": "The underlying Hilbert space uses complex Lebesgue square integrability. The kernel uses open intervals and vanishes outside its rectangle.",
+        "evidence": {
+          "audit_sha256": "8ea3e656406d3371a3c6417f52cf98fad4f5a5058e80b8bdb83262c4ad04e5ac",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4696eb985532ef11738b488ac37c4184b2412f0fb99187bfe70f7ae0b48d4f2d"
+        },
+        "nonvacuity": "A shift of one and a scaled short length of one half permit an equal long length and a half line. Both the leading term and the error denominator are strictly positive.",
+        "preparer": "site-publication-d5f7f3ff8a934dccdaff4ca942e75152ea515a70",
+        "reviewer": "site-review-ExTsZAygSzdTn9BUz5A9PysB0dRl7iQDm1HxoGbFNxo",
+        "source_sha256": "812d74b3dfac41c55e22ba6b1d503032b3d88f5ae3cf960175a9f94749f5dbaf",
+        "target_digest": "8fdffb7cf7b3a1ca3845f57082805535f0526a1cfa1357614d2c77cb825e466f"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "d5f7f3ff8a934dccdaff4ca942e75152ea515a70",
         "sha256": "812d74b3dfac41c55e22ba6b1d503032b3d88f5ae3cf960175a9f94749f5dbaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fdffb7cf7b3a1ca3845f57082805535f0526a1cfa1357614d2c77cb825e466f"
     }
   }
